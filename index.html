@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Logístico</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body onload="pedirSenha()">
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<h2>🚚 Sistema</h2>
+
+<button onclick="mostrarAba('dashboard')">📊 Dashboard</button>
+<button onclick="mostrarAba('rotas')">📦 Rotas</button>
+<button onclick="mostrarAba('prazos')">⏱ Prazos</button>
+<button onclick="mostrarAba('motoristas')">👨‍✈️ Motoristas</button>
+
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+<section id="aba-dashboard">
+<h1>Resumo Geral</h1>
+
+<div class="cards">
+<div class="cardDash"><h3>Em Rota</h3><p id="dashEmRota">0</p></div>
+<div class="cardDash amarelo"><h3>Vencendo</h3><p id="dashVencendo">0</p></div>
+<div class="cardDash vermelho"><h3>Atrasadas</h3><p id="dashAtrasadas">0</p></div>
+<div class="cardDash verde"><h3>Recebidas Hoje</h3><p id="dashHoje">0</p></div>
+</div>
+
+<div id="alertasRotas"></div>
+</section>
+
+<!-- ROTAS -->
+<section id="aba-rotas" style="display:none">
+
+<div class="card">
+
+<input id="rotaInput" placeholder="Rota">
+<input id="motoristaInput" placeholder="Motorista">
+<input type="date" id="dataSaida">
+
+<button class="btnPrincipal" onclick="criarRota()">+ Nova Rota</button>
+
+<input id="pesquisa" placeholder="🔎 Pesquisar rota ou NF" oninput="renderRotas()">
+
+<div id="msg"></div>
+
+</div>
+
+<div id="listaRotas"></div>
+
+</section>
+
+<!-- MOTORISTAS -->
+<section id="aba-motoristas" style="display:none">
+
+<h2>Motoristas</h2>
+<div id="listaMotoristas"></div>
+
+</section>
+
+<!-- PAINEL MOTORISTA -->
+<section id="aba-motoristaDetalhe" style="display:none">
+<button onclick="voltarMotoristas()">⬅ Voltar</button>
+<div id="painelMotorista"></div>
+</section>
+
+<!-- PRAZOS -->
+<section id="aba-prazos" style="display:none">
+<h2>Prazos</h2>
+<div id="painelPrazos"></div>
+</section>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
